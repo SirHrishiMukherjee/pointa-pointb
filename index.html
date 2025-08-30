@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Point A to Point B – Hrishi Mukherjee Horizons</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #0d0d0d;
+      color: #f0f0f0;
+      margin: 0; padding: 0;
+    }
+    header {
+      padding: 1rem;
+      background: #1a1a1a;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #262626;
+      border-bottom: 2px solid #444;
+    }
+    nav button {
+      flex: 1;
+      padding: 0.8rem;
+      border: none;
+      background: #262626;
+      color: #f0f0f0;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    nav button:hover, nav button.active {
+      background: #444;
+    }
+    section {
+      display: none;
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    section.active { display: block; }
+    canvas, svg {
+      border: 1px solid #666;
+      background: #111;
+      margin-top: 1rem;
+      max-width: 100%;
+    }
+    .equation {
+      background: #222;
+      padding: 0.6rem;
+      margin: 1rem 0;
+      border-left: 4px solid #888;
+      font-size: 1.1rem;
+    }
+  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header>
+  <h1>Point A to Point B</h1>
+  <p>Hrishi Mukherjee Horizons</p>
+</header>
+
+<nav>
+  <button onclick="showSection('A')" class="active">A – Straight Line</button>
+  <button onclick="showSection('B')">B – Warp Bubble</button>
+  <button onclick="showSection('C')">C – Multi-Time</button>
+  <button onclick="showSection('D')">D – Calculus</button>
+  <button onclick="showSection('E')">E – Quantum</button>
+</nav>
+
+<!-- Section A -->
+<section id="A" class="active">
+  <h2>(A) The Simplest Equations</h2>
+  <div class="equation">$$\vec{r}(t) = \vec{r}_A + \frac{t}{T}\vec{r}_{AB}$$</div>
+  <div class="equation">$$\vec{v} = \frac{\vec{r}_{AB}}{T}, \quad \vec{a}=0$$</div>
+  <svg width="500" height="300">
+    <line x1="50" y1="250" x2="450" y2="50" stroke="cyan" stroke-width="3"/>
+    <circle cx="50" cy="250" r="6" fill="blue"/>
+    <text x="35" y="265" fill="white">A</text>
+    <circle cx="450" cy="50" r="6" fill="red"/>
+    <text x="460" y="55" fill="white">B</text>
+  </svg>
+</section>
+
+<!-- Section B -->
+<section id="B">
+  <h2>(B) Warp Bubble Extension</h2>
+  <div class="equation">$$K = E - \rho V$$</div>
+  <div class="equation">$$v = \sqrt{\tfrac{2K}{m}}, \quad 
+     v = c\sqrt{1 - \tfrac{1}{\gamma^2}}, \;\gamma = 1 + \frac{K}{mc^2}$$</div>
+  <canvas id="warpCanvas" width="500" height="300"></canvas>
+</section>
+
+<!-- Section C -->
+<section id="C">
+  <h2>(C) Multi-Dimensional Time (Gott)</h2>
+  <div class="equation">$$\phi' = \Big(1 - \frac{\delta}{2\pi}\Big)\phi$$</div>
+  <svg width="500" height="300">
+    <path d="M250,150 m-100,0 a100,50 0 1,1 200,0 a100,50 0 1,1 -200,0"
+          stroke="purple" fill="none" stroke-width="2"/>
+    <circle cx="150" cy="150" r="5" fill="blue"/>
+    <text x="135" y="165" fill="white">A</text>
+    <circle cx="350" cy="150" r="5" fill="red"/>
+    <text x="360" y="155" fill="white">B</text>
+  </svg>
+</section>
+
+<!-- Section D -->
+<section id="D">
+  <h2>(D) Calculus Between A and B</h2>
+  <div class="equation">$$\frac{dy}{dx} = \frac{y_B - y_A}{x_B - x_A}$$</div>
+  <div class="equation">$$L = \int_{x_A}^{x_B}\sqrt{1+\Big(\tfrac{dy}{dx}\Big)^2}\,dx$$</div>
+  <div class="equation">$$d = \sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$$</div>
+  <svg width="500" height="300">
+    <circle cx="50" cy="250" r="6" fill="blue"/>
+    <text x="35" y="265" fill="white">A</text>
+    <circle cx="450" cy="50" r="6" fill="red"/>
+    <text x="460" y="55" fill="white">B</text>
+    <line x1="50" y1="250" x2="450" y2="50" stroke="orange" stroke-width="3"/>
+    <line x1="50" y1="250" x2="450" y2="250" stroke="gray" stroke-dasharray="4"/>
+    <line x1="450" y1="50" x2="450" y2="250" stroke="gray" stroke-dasharray="4"/>
+  </svg>
+</section>
+
+<!-- Section E -->
+<section id="E">
+  <h2>(E) Quantum Interpretation (Path Integral)</h2>
+  <div class="equation">$$K(B,A) = \int e^{\tfrac{i}{\hbar}S[\text{path}]}\,\mathcal{D}[\text{path}]$$</div>
+  <canvas id="quantumCanvas" width="500" height="300"></canvas>
+</section>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  event.target.classList.add("active");
+}
+
+// Warp bubble viz
+const warp = document.getElementById("warpCanvas").getContext("2d");
+warp.strokeStyle = "skyblue"; warp.lineWidth = 2;
+warp.beginPath(); warp.ellipse(250,150,180,100,0,0,2*Math.PI); warp.stroke();
+warp.fillStyle="rgba(255,100,0,0.6)";
+warp.beginPath(); warp.arc(250,150,6,0,2*Math.PI); warp.fill();
+warp.fillStyle="white"; warp.fillText("Power Core",260,150);
+
+// Quantum viz
+const qctx = document.getElementById("quantumCanvas").getContext("2d");
+function drawQuantum(){
+  qctx.clearRect(0,0,500,300);
+  // Points A and B
+  qctx.fillStyle="blue"; qctx.beginPath(); qctx.arc(50,250,6,0,2*Math.PI); qctx.fill();
+  qctx.fillStyle="red"; qctx.beginPath(); qctx.arc(450,50,6,0,2*Math.PI); qctx.fill();
+  // Classical path
+  qctx.strokeStyle="purple"; qctx.lineWidth=3;
+  qctx.beginPath(); qctx.moveTo(50,250); qctx.lineTo(450,50); qctx.stroke();
+  // Quantum fluctuating paths
+  for(let i=0;i<5;i++){
+    qctx.strokeStyle="rgba(0,255,100,0.7)";
+    qctx.beginPath(); qctx.moveTo(50,250);
+    for(let x=100;x<=400;x+=50){
+      let y = 250 - (200*(x-50)/400) + 30*Math.sin((x+i*30)/30 + Date.now()/500);
+      qctx.lineTo(x,y);
+    }
+    qctx.lineTo(450,50); qctx.stroke();
+  }
+}
+setInterval(drawQuantum,100);
+</script>
+</body>
+</html>
